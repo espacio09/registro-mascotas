@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -206,6 +207,16 @@ export class AppointmentsService {
       );
       if (appointmentRows.length === 0) {
         throw new NotFoundException(`Cita ${appointmentId} no encontrada.`);
+      }
+
+      const existingVisits: Array<{ visit_id: number }> = await manager.query(
+        'SELECT visit_id FROM visits WHERE appointment_id = $1 LIMIT 1',
+        [appointmentId],
+      );
+      if (existingVisits.length > 0) {
+        throw new ConflictException(
+          'Esta cita ya tiene una visita. Consulta la lista de visitas.',
+        );
       }
 
       await manager.query(

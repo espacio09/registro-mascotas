@@ -1,4 +1,7 @@
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  NotFoundException,
+} from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { vi, type Mock } from 'vitest';
 import { AppointmentsService } from './appointments.service';
@@ -132,6 +135,7 @@ describe('AppointmentsService', () => {
     query
       .mockResolvedValueOnce([{ petId: 15, vetId: 3, ownerId: 25 }])
       .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce([visit])
       .mockResolvedValueOnce([{ billingId: 12 }])
       .mockResolvedValueOnce([{ ...visit, billingId: 12 }]);
@@ -160,6 +164,11 @@ describe('AppointmentsService', () => {
     );
     expect(query).toHaveBeenNthCalledWith(
       2,
+      'SELECT visit_id FROM visits WHERE appointment_id = $1 LIMIT 1',
+      [1],
+    );
+    expect(query).toHaveBeenNthCalledWith(
+      3,
       expect.stringContaining('UPDATE appointments'),
       [
         '2026-11-25T10:00:00.000Z',
@@ -170,7 +179,7 @@ describe('AppointmentsService', () => {
       ],
     );
     expect(query).toHaveBeenNthCalledWith(
-      3,
+      4,
       expect.stringContaining('INSERT INTO visits'),
       [
         15,
@@ -188,23 +197,55 @@ describe('AppointmentsService', () => {
         null,
       ],
     );
-    expect(query.mock.calls[2][0]).toContain('visit_status');
-    expect(query.mock.calls[2][0]).toContain(
+    expect(query.mock.calls[3][0]).toContain('visit_status');
+    expect(query.mock.calls[3][0]).toContain(
       `TO_CHAR(follow_up_date, 'YYYY-MM-DD') AS "followUpDate"`,
     );
     expect(query).toHaveBeenNthCalledWith(
-      4,
+      5,
       expect.stringContaining('INSERT INTO billings'),
       [7],
     );
     expect(query).toHaveBeenNthCalledWith(
-      5,
+      6,
       expect.stringContaining('UPDATE visits'),
       [12, 7],
     );
-    expect(query.mock.calls[4][0]).toContain(
+    expect(query.mock.calls[5][0]).toContain(
       `TO_CHAR(follow_up_date, 'YYYY-MM-DD') AS "followUpDate"`,
     );
+  });
+
+  it('rejects a second visit without updating the appointment or creating a billing', async () => {
+    query
+      .mockResolvedValueOnce([{ petId: 15, vetId: 3, ownerId: 25 }])
+      .mockResolvedValueOnce([{ visit_id: 7 }]);
+
+    await expect(
+      service.createVisit(1, {
+        appointment: {
+          appointmentDate: '2026-11-26T10:00:00.000Z',
+          reason: 'Vaccination',
+          status: 'SCHEDULED',
+        },
+        reason: 'Annual check',
+        visitStatus: 'OPEN',
+      }),
+    ).rejects.toMatchObject({
+      status: 409,
+      message: 'Esta cita ya tiene una visita. Consulta la lista de visitas.',
+    });
+    expect(query).toHaveBeenNthCalledWith(
+      1,
+      expect.stringContaining('FOR UPDATE OF appointments'),
+      [1],
+    );
+    expect(query).toHaveBeenNthCalledWith(
+      2,
+      'SELECT visit_id FROM visits WHERE appointment_id = $1 LIMIT 1',
+      [1],
+    );
+    expect(query).toHaveBeenCalledTimes(2);
   });
 
   it('does not create a visit for a missing appointment', async () => {

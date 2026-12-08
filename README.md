@@ -65,6 +65,9 @@ appointment migrations. The second migration adds `visit_status` and maps
 existing visit statuses to the supported values: `OPEN`, `IN_PROGRESS`,
 `COMPLETED`, and `FOLLOW_UP_REQUIRED`. Visits are created with
 `POST /appointments/:id/visits` and listed with `GET /visits`.
+Each appointment can have only one visit. Creating another returns HTTP 409
+without changing the appointment or creating a billing. Existing duplicate
+visits are not removed automatically.
 Apply `sql/20261124_visit_follow_up_date.sql` after the visit migrations to
 store optional date-only follow-up reminders. A reminder does not create an
 appointment, and existing `FOLLOW_UP_REQUIRED` visits remain listed.
