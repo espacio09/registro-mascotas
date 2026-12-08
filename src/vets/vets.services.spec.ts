@@ -102,6 +102,7 @@ describe('VetsServices', () => {
         houseNumber: '1',
         postalCode: '60311',
         city: 'Frankfurt',
+        country: 'Germany',
         email: 'luca@example.com',
         phone: '12345',
       }),
@@ -113,7 +114,7 @@ describe('VetsServices', () => {
       houseNumber: '1',
       postalCode: '60311',
       city: 'Frankfurt',
-      country: null,
+      country: 'Germany',
       phoneCountryCode: null,
       specialization: null,
       notes: null,
@@ -131,6 +132,7 @@ describe('VetsServices', () => {
       service.create({
         firstName: 'Ada',
         lastName: 'Lovelace',
+        country: 'Germany',
         email: 'ada@example.com',
         phone: '12345',
       }),
@@ -142,7 +144,7 @@ describe('VetsServices', () => {
       houseNumber: null,
       postalCode: null,
       city: null,
-      country: null,
+      country: 'Germany',
       phoneCountryCode: null,
       specialization: null,
       notes: null,
@@ -162,6 +164,7 @@ describe('VetsServices', () => {
         houseNumber: '1',
         postalCode: '60311',
         city: 'Frankfurt',
+        country: 'Germany',
         email: 'LUCA@example.com',
         phone: '12345',
       }),
@@ -177,6 +180,7 @@ describe('VetsServices', () => {
         houseNumber: '1',
         postalCode: '60311',
         city: 'Frankfurt',
+        country: 'Germany',
         email: 'luca@example.com',
         phone: '12345',
       }),
@@ -185,7 +189,7 @@ describe('VetsServices', () => {
   });
 
   it('updates and deletes existing database records', async () => {
-    const vet = {
+    const vet: VetEntity = {
       id: 4,
       firstName: 'Luca',
       lastName: 'Auer',

@@ -1,15 +1,16 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
+import { vi, type Mock } from 'vitest';
 import { AppointmentsService } from './appointments.service';
 
 describe('AppointmentsService', () => {
-  let query: jest.Mock;
-  let transaction: jest.Mock;
+  let query: Mock;
+  let transaction: Mock;
   let service: AppointmentsService;
 
   beforeEach(() => {
-    query = jest.fn();
-    transaction = jest.fn();
+    query = vi.fn();
+    transaction = vi.fn();
     transaction.mockImplementation((operation) => operation({ query }));
     service = new AppointmentsService({
       query,

@@ -1,13 +1,14 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
+import { vi } from 'vitest';
 import { AppointmentsController } from './appointments.controller';
 import { AppointmentsService } from './appointments.service';
 
 describe('Visits endpoints', () => {
   let app: INestApplication;
-  const removeVisits = jest.fn().mockResolvedValue(undefined);
-  const updateVisit = jest.fn().mockResolvedValue({ visitId: 7 });
+  const removeVisits = vi.fn().mockResolvedValue(undefined);
+  const updateVisit = vi.fn().mockResolvedValue({ visitId: 7 });
 
   beforeAll(async () => {
     const module = await Test.createTestingModule({

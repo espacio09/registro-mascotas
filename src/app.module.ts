@@ -9,11 +9,11 @@ import { AppointmentsModule } from './appointments/appointments.module';
   imports: [
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: '127.0.0.1',
-      port: 5432,
-      username: 'minniedb',
-      password: 'mariposa',
-      database: 'minniedb',
+      host: process.env.DB_HOST ?? '127.0.0.1',
+      port: Number(process.env.DB_PORT ?? 5432),
+      username: process.env.DB_USER ?? 'minniedb',
+      password: process.env.DB_PASSWORD ?? 'mariposa',
+      database: process.env.DB_NAME ?? 'minniedb',
       autoLoadEntities: true,
       synchronize: false,
       logging: true,

@@ -1,6 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import request from 'supertest';
+import { vi } from 'vitest';
 import { OwnersController } from '../src/owners/owners.controller';
 import { OwnersService } from '../src/owners/owners.service';
 import { PetsController } from '../src/pets/pets.controller';
@@ -11,7 +12,7 @@ describe('HTTP API integration (e2e)', () => {
 
   beforeAll(async () => {
     const petsServiceMock = {
-      findAll: jest.fn().mockResolvedValue([
+      findAll: vi.fn().mockResolvedValue([
         {
           pet_id: 10,
           pet_name: 'Nala',
@@ -26,7 +27,7 @@ describe('HTTP API integration (e2e)', () => {
           ownerId: 7,
         },
       ]),
-      createPet: jest.fn().mockResolvedValue({
+      createPet: vi.fn().mockResolvedValue({
         pet_id: 12,
         pet_name: 'Luna',
         pet_type_id: 1,
@@ -39,7 +40,7 @@ describe('HTTP API integration (e2e)', () => {
         weight: 8,
         ownerId: 7,
       }),
-      updatePet: jest.fn().mockResolvedValue({
+      updatePet: vi.fn().mockResolvedValue({
         pet_id: 10,
         pet_name: 'Nala Updated',
         pet_type_id: 1,
@@ -55,7 +56,7 @@ describe('HTTP API integration (e2e)', () => {
     };
 
     const ownersServiceMock = {
-      findAll: jest.fn().mockResolvedValue([
+      findAll: vi.fn().mockResolvedValue([
         {
           owner_id: 7,
           first_name: 'Ana',
@@ -65,7 +66,7 @@ describe('HTTP API integration (e2e)', () => {
           pets: [],
         },
       ]),
-      findOne: jest.fn().mockResolvedValue({
+      findOne: vi.fn().mockResolvedValue({
         owner_id: 7,
         first_name: 'Ana',
         last_name: 'García',

@@ -13,11 +13,11 @@ import { UpdatePetDto } from './dto/update-pet.dto';
 import { Pet } from './interfaces/pets.interfaces';
 
 const pool = new Pool({
-  host: '127.0.0.1',
-  port: 5432,
-  user: 'minniedb',
-  password: 'mariposa',
-  database: 'minniedb',
+  host: process.env.DB_HOST ?? '127.0.0.1',
+  port: Number(process.env.DB_PORT ?? 5432),
+  user: process.env.DB_USER ?? 'minniedb',
+  password: process.env.DB_PASSWORD ?? 'mariposa',
+  database: process.env.DB_NAME ?? 'minniedb',
 });
 
 const MICROCHIP_DUPLICATE_MESSAGE =

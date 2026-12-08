@@ -33,6 +33,11 @@ $ npm install
 
 ## Database setup
 
+The backend reads `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME`
+from the process environment for all database connections. Set these variables
+before starting it to use an isolated test database. If omitted, the previous
+local defaults remain in effect. The backend does not automatically load `.env`.
+
 Before using the veterinarians API, apply
 `sql/20261110_vet_address_fields.sql` to the PostgreSQL database used by the
 backend. It ensures the `street`, `house_number`, `postal_code`, and `city`
@@ -92,7 +97,7 @@ $ npm run start:prod
 ## Run tests
 
 ```bash
-# unit tests
+# all backend tests, including HTTP integration tests with mocked services
 $ npm run test
 
 # e2e tests
